@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Cậu, Một Điều Bất Ngờ</title>
+    
+    <!-- Google Fonts: Thêm Dancing Script và Great Vibes cho nét chữ lãng mạn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Pacifico&family=Dancing+Script:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-pink: #ff9a9e;
+            --secondary-pink: #fad0c4;
+            --deep-red: #d63031;
+            --dark-text: #2d3436;
+            --white: #ffffff;
+            --gold: #d4af37;
+            --envelope-bg: #ff7675;
+            --envelope-flap: #ff8c8c;
+            --paper-color: #fffdf5; /* Màu giấy kem ấm áp hơn */
+            --ink-color: #4a2c2a; /* Màu mực nâu đỏ sang trọng */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            /* Nền sang trọng và lãng mạn hơn */
+            background: radial-gradient(circle at center, #fff0f3, #ffd1d6);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--dark-text);
+            position: relative;
+        }
+
+        /* --- BACKGROUND FLOATING HEARTS --- */
+        .bg-heart {
+            position: absolute;
+            bottom: -100px;
+            background-color: rgba(255, 255, 255, 0.6);
+            clip-path: polygon(50% 0%, 100% 35%, 82% 100%, 50% 80%, 18% 100%, 0% 35%);
+            animation: floatUp linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- MAIN CONTAINER (CARD) --- */
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        .container.transparent-mode {
+            background: transparent;
+            box-shadow: none;
+            border: none;
+            backdrop-filter: none;
+            overflow: visible;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: var(--envelope-bg);
+            margin-bottom: 25px;
+            font-size: 2rem;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+        }
+
+        /* --- INPUT & BUTTON STYLES --- */
+        .input-group { margin-bottom: 25px; }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.9);
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 10px rgba(255, 154, 158, 0.2);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-pink), #ff758c);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 117, 140, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 100%;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(255, 117, 140, 0.4);
+        }
+
+        .submit-btn:active { transform: translateY(1px); }
+
+        /* --- QUIZ STYLES --- */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option-btn {
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 15px 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            color: #666;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary-pink);
+            color: var(--envelope-bg);
+            background: #fff5f6;
+        }
+
+        .option-btn.selected {
+            background: var(--envelope-bg);
+            color: white;
+            border-color: var(--envelope-bg);
+            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.3);
+        }
+
+        .message {
+            margin-top: 15px;
+            font-weight: bold;
+            min-height: 24px;
+            transition: opacity 0.3s;
+        }
+        .error-text { color: var(--deep-red); animation: shake 0.4s; }
+        .success-text { color: #27ae60; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* --- STEP TRANSITIONS --- */
+        .step-section { display: none; animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+        .step-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- ENVELOPE ANIMATION (ROMANTIC UPDATE) --- */
+        .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin: 80px auto 0; /* Đẩy xuống thấp hơn chút để thư bay lên cao đẹp hơn */
+            perspective: 1000px;
+            display: none;
+        }
+        
+        .envelope-wrapper.visible {
+            display: block;
+            animation: floatUpEnvelope 1s ease-out forwards;
+        }
+
+        @keyframes floatUpEnvelope {
+            0% { opacity: 0; transform: translateY(100px) scale(0.8); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .envelope {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: var(--envelope-bg);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+
+        /* Nắp thư */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid var(--envelope-flap);
+            transform-origin: top;
+            transition: transform 0.6s 0.5s ease;
+            z-index: 5;
+        }
+
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        
+        /* Bên trong phong bì */
+        .envelope::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid #ff9a9e;
+            border-right: 150px solid #ff758c;
+            border-bottom: 100px solid transparent;
+            border-top: 100px solid transparent;
+            border-radius: 0 0 10px 10px;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .stamp {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 45px;
+            height: 55px;
+            background: #fff;
+            z-index: 6;
+            border: 3px dotted #ffb7b2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--envelope-bg);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            transform: rotate(-10deg);
+            border-radius: 2px;
+        }
+
+        /* --- THE LETTER (PAPER) - ROMANTIC STYLE --- */
+        .letter-paper {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            width: 270px;
+            height: 180px;
+            /* Nền giấy với dòng kẻ mờ */
+            background-color: var(--paper-color);
+            background-image: linear-gradient(var(--paper-color) 0%, var(--paper-color) 95%, #e6e6e6 100%);
+            background-size: 100% 1.5rem;
+            
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.8s 1.2s ease, height 0.8s 1.2s ease, top 0.8s 1.2s ease, z-index 0s 1.2s;
+            z-index: 3;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid #f0e6d2;
+        }
+
+        .envelope-wrapper.open .letter-paper {
+            transform: translateY(-50px);
+            height: auto;
+            min-height: 420px;
+            top: -220px;
+            z-index: 10;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            width: 320px;
+            left: -10px;
+        }
+
+        .letter-content-text {
+            opacity: 0;
+            transition: opacity 0.5s 2s;
+            text-align: justify;
+            
+            /* --- UPDATED FONT SETTINGS --- */
+            font-family: 'Dancing Script', cursive; /* Font viết tay dễ thương */
+            font-size: 1.35rem; /* Tăng kích thước chữ cho dễ đọc và nghệ hơn */
+            line-height: 1.6;
+            color: var(--ink-color);
+            width: 100%;
+            text-shadow: 0 0 1px rgba(74, 44, 42, 0.1); /* Giả lập nét mực thấm */
+        }
+
+        .envelope-wrapper.open .letter-content-text {
+            opacity: 1;
+        }
+
+        .decorative-line {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            margin: 15px 0;
+            opacity: 0.6;
+        }
+
+        .letter-header {
+            font-family: 'Great Vibes', cursive; /* Font calligraphy sang trọng cho tiêu đề */
+            color: var(--deep-red);
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            font-weight: normal;
+        }
+
+        .signature {
+            margin-top: 20px;
+            font-family: 'Great Vibes', cursive; /* Chữ ký cũng dùng font calligraphy */
+            font-size: 1.8rem;
+            color: var(--envelope-bg);
+            text-align: right;
+            width: 100%;
+            padding-right: 10px;
+        }
+
+        /* --- CONFETTI --- */
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+        
+        /* Mobile fixes */
+        @media (max-width: 420px) {
+            .envelope-wrapper { width: 260px; }
+            .letter-paper { width: 230px; }
+            .envelope-wrapper.open .letter-paper { width: 290px; left: -15px; top: -160px; min-height: 400px; }
+            .letter-content-text { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+    <div id="bg-hearts-container"></div>
+
+    <div class="container" id="main-container">
+        
+        <!-- STEP 1: NAME INPUT -->
+        <div id="step-1" class="step-section active">
+            <h1>Chào cậu! 💕</h1>
+            <p style="margin-bottom: 25px; color: #666; font-size: 1.05rem;">Trước khi bắt đầu, cho tớ biết tên cậu nhé?</p>
+            
+            <div class="input-group">
+                <input type="text" id="recipient-name" placeholder="Nhập tên xinh đẹp vào đây..." autocomplete="off">
+            </div>
+            
+            <button class="submit-btn" id="btn-next-step1">Tiếp tục nào 👉</button>
+            <div class="message" id="msg-step1"></div>
+        </div>
+
+        <!-- STEP 2: QUIZ -->
+        <div id="step-2" class="step-section">
+            <h1>Câu đố nhỏ 🧐</h1>
+            <p style="margin-bottom: 20px; font-weight: 600; font-size: 1.1rem;">Tên gọi khác của Gia Huy là gì?</p>
+            <div class="options-grid">
+                <div class="option-btn" data-value="A">A. Không Biết</div>
+                <div class="option-btn" data-value="B">B. Chịu</div>
+                <div class="option-btn" data-value="C">C. Henrii</div>
+                <div class="option-btn" data-value="D">D. Không Quan Tâm</div>
+            </div>
+            
+            <button class="submit-btn" id="btn-submit-quiz">Xác nhận</button>
+            <div class="message" id="msg-step2"></div>
+        </div>
+
+        <!-- STEP 3: ENVELOPE ANIMATION -->
+        <div id="step-3" class="step-section">
+            <div class="envelope-wrapper" id="envelope-wrapper">
+                <div class="envelope">
+                    <div class="stamp">🌹</div>
+                    <div class="letter-paper">
+                        <div class="letter-header">Happy Valentine's</div>
+                        <div class="decorative-line"></div>
+                        <div class="letter-content-text">
+                            "Valentine này tuy mình chưa chính thức gọi tên mối quan hệ, nhưng với tớ, cậu đã là một ngoại lệ rất đáng yêu rồi. Cảm ơn cậu đã cho tớ cơ hội được tìm hiểu và chia sẻ cùng cậu thời gian qua.<br><br>
+                            Chúc <span id="display-name" style="color: #d63031; font-weight: bold; border-bottom: 1px dashed #d63031;">cô gái</span> của tớ ngày hôm nay 14/2 thật vui vẻ, xinh đẹp và hạnh phúc... Hy vọng sự chân thành của tớ sẽ sớm trở thành lý do để cậu gật đầu cho một chặng đường dài hơn nhé!"
+                            <div class="signature">Henrii ❤️</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* --- 1. HEARTS BACKGROUND --- */
+            const bgContainer = document.getElementById('bg-hearts-container');
+            const heartColors = ['#ff9a9e', '#fad0c4', '#ffb7b2', '#ffffff'];
+
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('bg-heart');
+                const size = Math.random() * 25 + 10;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                heart.style.left = `${Math.random() * 100}vw`;
+                heart.style.animationDuration = `${Math.random() * 5 + 6}s`;
+                heart.style.backgroundColor = heartColors[Math.floor(Math.random() * heartColors.length)];
+                bgContainer.appendChild(heart);
+                setTimeout(() => heart.remove(), 12000);
+            }
+            setInterval(createHeart, 400);
+
+            /* --- 2. LOGIC --- */
+            const mainContainer = document.getElementById('main-container');
+            const step1 = document.getElementById('step-1');
+            const step2 = document.getElementById('step-2');
+            const step3 = document.getElementById('step-3');
+            const envelopeWrapper = document.getElementById('envelope-wrapper');
+            
+            const nameInput = document.getElementById('recipient-name');
+            const btnNext1 = document.getElementById('btn-next-step1');
+            const msg1 = document.getElementById('msg-step1');
+            
+            const options = document.querySelectorAll('.option-btn');
+            const btnSubmitQuiz = document.getElementById('btn-submit-quiz');
+            const msg2 = document.getElementById('msg-step2');
+            const displayName = document.getElementById('display-name');
+
+            let selectedValue = null;
+
+            // Chuyển trang cơ bản
+            function switchStep(currentStep, nextStep) {
+                currentStep.style.opacity = '0';
+                setTimeout(() => {
+                    currentStep.classList.remove('active');
+                    nextStep.classList.add('active');
+                    // Reset opacity for input fields focus
+                    currentStep.style.opacity = '1';
+                }, 300);
+            }
+
+            // STEP 1: Nhập tên
+            btnNext1.addEventListener('click', () => {
+                const name = nameInput.value.trim();
+                if (!name) {
+                    msg1.textContent = "Nhập tên đi mà, năn nỉ đó! 🥺";
+                    msg1.className = "message error-text";
+                    return;
+                }
+                displayName.textContent = name;
+                switchStep(step1, step2);
+            });
+            
+            nameInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') btnNext1.click(); });
+
+            // STEP 2: Quiz
+            options.forEach(option => {
+                option.addEventListener('click', () => {
+                    options.forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                    selectedValue = option.getAttribute('data-value');
+                    msg2.textContent = ''; 
+                });
+            });
+
+            btnSubmitQuiz.addEventListener('click', () => {
+                if (!selectedValue) {
+                    msg2.textContent = "Chọn một đáp án đi mà! 👉👈";
+                    msg2.className = "message error-text";
+                    return;
+                }
+
+                // ĐÁP ÁN ĐÚNG LÀ C (Henrii)
+                if (selectedValue === 'C') {
+                    msg2.textContent = "Chính xác! Cậu hiểu tớ ghê 🥰";
+                    msg2.className = "message success-text";
+                    
+                    setTimeout(() => {
+                        // Ẩn Step 2
+                        step2.classList.remove('active');
+                        // Hiện Step 3
+                        step3.classList.add('active');
+                        
+                        // Làm container chính trong suốt để hiệu ứng thư nổi bật
+                        mainContainer.classList.add('transparent-mode');
+
+                        // Bắt đầu chuỗi Animation Thư
+                        envelopeWrapper.classList.add('visible'); // Thư bay lên
+                        
+                        // Mở nắp thư sau 1 giây
+                        setTimeout(() => {
+                            envelopeWrapper.classList.add('open');
+                        }, 1000);
+
+                        // Hiệu ứng mưa tim rơi
+                        setTimeout(startHeartRain, 1500);
+
+                    }, 1000);
+
+                } else {
+                    msg2.textContent = "Sai rùi! Đừng làm tớ buồn chứ :(";
+                    msg2.className = "message error-text";
+                }
+            });
+
+            /* --- 3. HEART RAIN EFFECT (MƯA TIM) --- */
+            function startHeartRain() {
+                const canvas = document.getElementById('confetti-canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                const hearts = [];
+                const symbols = ['❤️', '💖', '💕', '💗'];
+
+                class Heart {
+                    constructor() {
+                        this.x = Math.random() * canvas.width;
+                        this.y = Math.random() * -canvas.height; // Bắt đầu từ trên cao
+                        this.speed = Math.random() * 2 + 1; // Tốc độ rơi
+                        this.size = Math.random() * 20 + 15;
+                        this.symbol = symbols[Math.floor(Math.random() * symbols.length)];
+                        this.swaySpeed = Math.random() * 0.05 + 0.01;
+                        this.swayOffset = Math.random() * Math.PI * 2;
+                    }
+                    draw() {
+                        ctx.font = `${this.size}px Arial`;
+                        ctx.fillText(this.symbol, this.x, this.y);
+                    }
+                    update() {
+                        this.y += this.speed;
+                        this.x += Math.sin(this.y * 0.02 + this.swayOffset) * 0.5; // Lắc lư nhẹ
+                        
+                        // Lặp lại hiệu ứng mưa
+                        if (this.y > canvas.height) {
+                            this.y = -50;
+                            this.x = Math.random() * canvas.width;
+                        }
+                    }
+                }
+
+                function init() { for (let i = 0; i < 60; i++) hearts.push(new Heart()); }
+                function animate() {
+                    requestAnimationFrame(animate);
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    hearts.forEach(heart => {
+                        heart.draw();
+                        heart.update();
+                    });
+                }
+                init(); animate();
+            }
+            window.addEventListener('resize', () => {
+                const canvas = document.getElementById('confetti-canvas');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        });
+    </script>
+</body>
+</html>
